@@ -190,7 +190,8 @@ step_wine() {
   if [ "$(cat "$b/version" 2>/dev/null)" != "$ver" ]; then rm -rf "$b"; fi
   mkdir -p "$b"
   if [ ! -f "$b/Makefile" ]; then
-    (cd "$b" && logged wineserver "$deps/wine/configure" --enable-win64 --without-x --without-wayland --without-freetype --without-vulkan --disable-tests)
+    # Relative: Wine's configure breaks on a source path with spaces.
+    (cd "$b" && logged wineserver ../wine/configure --enable-win64 --without-x --without-wayland --without-freetype --without-vulkan --disable-tests)
   fi
   echo "building wineserver"
   logged wineserver make -C "$b" -j"$(nproc)" server/wineserver
